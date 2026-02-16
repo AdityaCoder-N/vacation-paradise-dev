@@ -36,7 +36,7 @@ const PropertyCard = ({img, title, description, route}) => {
 
 const PropertyListing = () => {
   return (
-    <section className="w-full flex flex-col items-center py-12 px-4 md:px-8">
+    <section className="w-full flex flex-col items-center py-12">
       <div className="max-w-4xl text-center mb-8">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Vacation Properties</h2>
         <p className="text-base md:text-lg text-zinc-700">Handpicked escapes for every mood — lakeside serenity and coastal calm. Explore two distinct properties and find the one that fits your next getaway.</p>

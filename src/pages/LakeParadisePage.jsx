@@ -19,6 +19,20 @@ import Loader from '../components/Loader'
 function LakeParadisePage() {
   const [loading, setLoading] = useState(true);
 
+  const footerItems = [
+    {
+      item:"About Us",
+      id:"about"
+    },
+    {
+      item:"Amenities",
+      id:"amenties"
+    },
+    {
+      item:"Contact",
+      id:"book"
+    },
+  ]
   useEffect(() => {
     // Simulate page load time
     const timer = setTimeout(() => setLoading(false), 500);
@@ -60,18 +74,23 @@ function LakeParadisePage() {
       <Navbar logoNameFirst={"Lake"} logoNameSecond={"Paradise"}/>
       <TopBanner/>
       <HeroSection propertyName="Lake Paradise" propertyDescription="Escape to Tranquil Waters at Our Lakefront Paradise on Lake Wedowee" heroImage = {"http://res.cloudinary.com/dh6zjine0/image/upload/v1713786591/upload/dmnyalizwycl48dfy98t.png"}/>
-      <About aboutImage={"http://res.cloudinary.com/dh6zjine0/image/upload/v1713786608/upload/gzeotn4q0vartrz6ewjf.png"}/>
+      <About propertyContent={"lake"} aboutImage={"http://res.cloudinary.com/dh6zjine0/image/upload/v1713786608/upload/gzeotn4q0vartrz6ewjf.png"}/>
       <Amenities/>
       
       <ImageCarousel hotelImages = {imageCarouselData}/>
-      <BookingSection/>
+      <BookingSection hotelName = "Lake Paradise" hotelUrl="lake-paradise"/>
       <BottomBanner bottomBanner={"http://res.cloudinary.com/dh6zjine0/image/upload/v1713786660/upload/robq1qxxh7d9sriq3j9v.png"}/>
       <Features/>
 
       <Location/>
       <BottomText/>
 
-      <Footer logoNameFirst={"Lake"} logoNameSecond={"Paradise"}/>
+      <Footer 
+        logoNameFirst={"Lake"}
+        logoNameSecond={"Paradise"}
+        footerDescription={"Escape to Tranquil Waters at Our Lakefront Paradise on Lake Wedowee"}
+        footerItems={footerItems}
+      />
     </div>
   )
 }

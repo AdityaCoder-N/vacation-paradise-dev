@@ -66,7 +66,6 @@ export const HomeNavbar = () => {
             <a href="/" className="text-white px-3 py-1 rounded hover:bg-white/10 drop-shadow-md">Home</a>
             <a href="/lake-paradise" className="text-white px-3 py-1 rounded hover:bg-white/10 drop-shadow-md">Lake Paradise</a>
             <a href="/beach-paradise" className="text-white px-3 py-1 rounded hover:bg-white/10 drop-shadow-md">Beach Paradise</a>
-            <a href="/explore" className="text-white px-3 py-1 rounded hover:bg-white/10 drop-shadow-md">Explore</a>
           </div>
         </nav>
 

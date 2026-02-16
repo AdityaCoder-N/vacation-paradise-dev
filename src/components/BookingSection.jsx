@@ -4,9 +4,9 @@ import person from '../assets/person.svg'
 import child from '../assets/child.svg'
 
 
-const BookingSection = () => {
+const BookingSection = ({hotelName, hotelUrl}) => {
 
-  const host = 'https://lake-paradise-admin.onrender.com';
+  const host = 'https://airbnb-paak.onrender.com';
 
   const [formData, setFormData] = useState({
     date: '',
@@ -21,8 +21,16 @@ const BookingSection = () => {
     name:''
   });
 
+  // Hotel data states
+  const [hotelData, setHotelData] = useState(null);
   const [dates, setDates] = useState([]);
-  const [defaultPrice, setDefaultPrice] = useState(0);
+  const [defaultPrice, setDefaultPrice] = useState(hotelName === "Lake Paradise" ? 150 : 300); // Default prices if API doesn't provide
+  const [calendarLink, setCalendarLink] = useState('');
+  const [weekdayPeakPrice, setWeekdayPeakPrice] = useState(0);
+  const [weekendPeakPrice, setWeekendPeakPrice] = useState(0);
+  const [weekdayNonPeakPrice, setWeekdayNonPeakPrice] = useState(0);
+  const [weekendNonPeakPrice, setWeekendNonPeakPrice] = useState(0);
+  
   // pricing states
   const [propertyCost, setPropertyCost] = useState(0);
   const [cleaningFee, setCleaningFee] = useState(0);
@@ -75,6 +83,7 @@ const BookingSection = () => {
       alert('Details Sent Succesfully!');
 
       setFormData({
+        hotelName: hotelName,
         date: '',
         checkinDate: '',
         checkoutDate: '',
@@ -92,29 +101,35 @@ const BookingSection = () => {
     }
   };
 
-  const fetchDates = async () => {
+  const fetchHotelData = async () => {
     try {
-      const res = await fetch(`${host}/date/get-all-dates`);
+      if (!hotelUrl) {
+        console.error('hotelUrl prop is required');
+        return;
+      }
+      const res = await fetch(`${host}/airbnb/get-airbnb/${hotelUrl}`);
       const json = await res.json();
-      setDates(json.dates || []);
+      
+      if (json.success && json.airbnb) {
+        const airbnb = json.airbnb;
+        console.log('Fetched hotel data:', airbnb);
+        // Update all states from the response
+        setHotelData(airbnb);
+        setDates(airbnb.dates || []);
+        setDefaultPrice(Number(airbnb.weekdayPeakPrice) || 150);
+        setCalendarLink(airbnb.calendarLink || '');
+        setWeekdayPeakPrice(Number(airbnb.weekdayPeakPrice) || 0);
+        setWeekendPeakPrice(Number(airbnb.weekendPeakPrice) || 0);
+        setWeekdayNonPeakPrice(Number(airbnb.weekdayNonPeakPrice) || 0);
+        setWeekendNonPeakPrice(Number(airbnb.weekendNonPeakPrice) || 0);
+      }
     } catch (err) {
-      console.error('Error fetching dates for pricing:', err);
-    }
-  };
-
-  const fetchDefaultPrice = async () => {
-    try {
-      const res = await fetch(`${host}/hotel/get-default-price/66221c2cce3f47d7d06cd26a`);
-      const json = await res.json();
-      setDefaultPrice(Number(json.defaultPrice) || 200);
-    } catch (err) {
-      console.error('Error fetching default price:', err);
+      console.error('Error fetching hotel data:', err);
     }
   };
 
   useEffect(() => {
-    fetchDates();
-    fetchDefaultPrice();
+    fetchHotelData();
   }, []);
 
   // Calculate total property cost based on selected dates

@@ -4,7 +4,6 @@ export const lakeParadiseFeatures = [
     content: [
       'Waterfront – Right next to a body of water',
       'Lake access – Guest can get to a lake using a path or dock (25\' X 12\')',
-      'New content'
     ],
     _id: '6628cbf921170ef876fd26be'
   },
