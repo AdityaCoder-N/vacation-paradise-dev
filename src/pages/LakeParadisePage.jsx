@@ -13,6 +13,7 @@ import Features from '../components/Features'
 import BookingSection from '../components/BookingSection'
 import ImageCarousel from '../components/ImageCarousel'
 import BottomText from '../components/BottomText'
+import BackButton from '../components/BackButton'
 
 import Loader from '../components/Loader'
 
@@ -72,7 +73,7 @@ function LakeParadisePage() {
   return (
     <div className='relative w-full flex flex-col justify-center items-center'>
       <Navbar logoNameFirst={"Lake"} logoNameSecond={"Paradise"}/>
-      <TopBanner/>
+      <TopBanner bannerContent={"Cozy Lake House to RELAX & UNWIND! Fishing, Deck, Fireplace, Dock, Kayaks & Pet Friendly"}/>
       <HeroSection propertyName="Lake Paradise" propertyDescription="Escape to Tranquil Waters at Our Lakefront Paradise on Lake Wedowee" heroImage = {"http://res.cloudinary.com/dh6zjine0/image/upload/v1713786591/upload/dmnyalizwycl48dfy98t.png"}/>
       <About propertyContent={"lake"} aboutImage={"http://res.cloudinary.com/dh6zjine0/image/upload/v1713786608/upload/gzeotn4q0vartrz6ewjf.png"}/>
       <Amenities/>
@@ -82,7 +83,7 @@ function LakeParadisePage() {
       <BottomBanner bottomBanner={"http://res.cloudinary.com/dh6zjine0/image/upload/v1713786660/upload/robq1qxxh7d9sriq3j9v.png"}/>
       <Features/>
 
-      <Location/>
+      <Location url="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d74423.4250273044!2d-85.56791980490794!3d33.357596067950155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzPCsDIyJzIwLjUiTiA4NcKwMzAnNDIuNCJX!5e0!3m2!1sen!2sin!4v1714479841377!5m2!1sen!2sin"/>
       <BottomText/>
 
       <Footer 
@@ -90,7 +91,9 @@ function LakeParadisePage() {
         logoNameSecond={"Paradise"}
         footerDescription={"Escape to Tranquil Waters at Our Lakefront Paradise on Lake Wedowee"}
         footerItems={footerItems}
+        email={"lakeparadise.al@gmail.com"}
       />
+      <BackButton />
     </div>
   )
 }

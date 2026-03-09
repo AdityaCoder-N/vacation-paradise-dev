@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import CalendarUI from './CalendarUI';
+import usePricingLogic from '../hooks/usePricingLogic';
 import person from '../assets/person.svg'
 import child from '../assets/child.svg'
 
@@ -7,6 +8,10 @@ import child from '../assets/child.svg'
 const BookingSection = ({hotelName, hotelUrl}) => {
 
   const host = 'https://airbnb-paak.onrender.com';
+  const { pricing, getPriceForDate } = usePricingLogic(hotelName);
+
+  // Extract pricing values for easier access
+  const { weekdayPeakPrice, weekendPeakPrice, weekdayNonPeakPrice, weekendNonPeakPrice } = pricing;
 
   const [formData, setFormData] = useState({
     date: '',
@@ -24,18 +29,12 @@ const BookingSection = ({hotelName, hotelUrl}) => {
   // Hotel data states
   const [hotelData, setHotelData] = useState(null);
   const [dates, setDates] = useState([]);
-  const [defaultPrice, setDefaultPrice] = useState(hotelName === "Lake Paradise" ? 150 : 300); // Default prices if API doesn't provide
-  const [calendarLink, setCalendarLink] = useState('');
-  const [weekdayPeakPrice, setWeekdayPeakPrice] = useState(0);
-  const [weekendPeakPrice, setWeekendPeakPrice] = useState(0);
-  const [weekdayNonPeakPrice, setWeekdayNonPeakPrice] = useState(0);
-  const [weekendNonPeakPrice, setWeekendNonPeakPrice] = useState(0);
-  
   // pricing states
   const [propertyCost, setPropertyCost] = useState(0);
-  const [cleaningFee, setCleaningFee] = useState(0);
-  const [taxes, setTaxes] = useState(0);
+  const [cleaningFee, setCleaningFee] = useState(hotelName === "Lake Paradise" ? 200 : 250); // Flat cleaning fee
+  const [taxes, setTaxes] = useState(0); // Calculated as percentage of property cost
   const [totalCostToUser, setTotalCostToUser] = useState(0);
+  const taxInPercentage = hotelName === "Lake Paradise" ? 6 : 8; // 6% for Lake, 8% for Beach
 
   const handleChange = (e) => {
     setFormData({
@@ -112,16 +111,10 @@ const BookingSection = ({hotelName, hotelUrl}) => {
       
       if (json.success && json.airbnb) {
         const airbnb = json.airbnb;
-        console.log('Fetched hotel data:', airbnb);
+
         // Update all states from the response
         setHotelData(airbnb);
         setDates(airbnb.dates || []);
-        setDefaultPrice(Number(airbnb.weekdayPeakPrice) || 150);
-        setCalendarLink(airbnb.calendarLink || '');
-        setWeekdayPeakPrice(Number(airbnb.weekdayPeakPrice) || 0);
-        setWeekendPeakPrice(Number(airbnb.weekendPeakPrice) || 0);
-        setWeekdayNonPeakPrice(Number(airbnb.weekdayNonPeakPrice) || 0);
-        setWeekendNonPeakPrice(Number(airbnb.weekendNonPeakPrice) || 0);
       }
     } catch (err) {
       console.error('Error fetching hotel data:', err);
@@ -136,7 +129,7 @@ const BookingSection = ({hotelName, hotelUrl}) => {
   const calculateTotalPropertyCost = (checkinStr, checkoutStr) => {
     if (!checkinStr || !checkoutStr) {
       setPropertyCost(0);
-      setCleaningFee(0);
+      // setCleaningFee(0);
       setTaxes(0);
       setTotalCostToUser(0);
       return;
@@ -146,7 +139,7 @@ const BookingSection = ({hotelName, hotelUrl}) => {
     const checkout = new Date(checkoutStr);
     if (checkout <= checkin) {
       setPropertyCost(0);
-      setCleaningFee(0);
+      // setCleaningFee(0);
       setTaxes(0);
       setTotalCostToUser(0);
       return;
@@ -154,12 +147,7 @@ const BookingSection = ({hotelName, hotelUrl}) => {
 
     let total = 0;
     for (let d = new Date(checkin); d < checkout; d.setDate(d.getDate() + 1)) {
-      const normalized = new Date(d).setHours(0,0,0,0);
-      const dayObj = dates.find(dt => {
-        const nd = new Date(dt.date).setHours(0,0,0,0);
-        return nd === normalized;
-      });
-      const priceForDay = dayObj && dayObj.price !== undefined ? Number(dayObj.price) : Number(defaultPrice || 0);
+      const priceForDay = getPriceForDate(new Date(d));
       total += Number(priceForDay || 0);
     }
 
@@ -167,18 +155,17 @@ const BookingSection = ({hotelName, hotelUrl}) => {
 
     // Derive cleaning fee and taxes from property cost. These rates are project-specific
     // defaults — adjust if API provides explicit values.
-    const derivedCleaningFee = Math.round(total * 0.05); // 5% cleaning fee
-    const derivedTaxes = Math.round(total * 0.12); // 12% taxes
+    const taxPercentage = hotelName === "Lake Paradise" ? 0.06 : 0.08; // 6% for Lake, 8% for Beach
+    const derivedTaxes = Math.round(total * taxPercentage); // taxes based on percentage
 
-    setCleaningFee(derivedCleaningFee);
     setTaxes(derivedTaxes);
-    setTotalCostToUser(total + derivedCleaningFee + derivedTaxes);
+    setTotalCostToUser(total + cleaningFee + derivedTaxes);
   };
 
   // Recalculate costs when checkin/checkout change
   useEffect(() => {
     calculateTotalPropertyCost(formData.checkinDate, formData.checkoutDate);
-  }, [formData.checkinDate, formData.checkoutDate, dates, defaultPrice]);
+  }, [formData.checkinDate, formData.checkoutDate, dates, hotelName]);
 
   return (
     <div id='book' className='w-full flex flex-col items-center mb-8 md:mb-12'>
@@ -193,7 +180,11 @@ const BookingSection = ({hotelName, hotelUrl}) => {
 
           <div className='block mac:flex md:gap-8 lg:gap-12 mt-8 relative'>
             <div className='w-full mac:w-[60%] flex flex-col gap-6'>
-              <CalendarUI dates={dates} defaultPrice={defaultPrice} />
+              <CalendarUI 
+                dates={dates} 
+                defaultPrice={pricing.weekdayNonPeakPrice}
+                hotelName={hotelName}
+              />
               
               {/* Message Section - hidden on mobile, shown on desktop */}
               <div className='hidden mac:flex flex-col gap-2 flex-1'>
@@ -354,16 +345,16 @@ const BookingSection = ({hotelName, hotelUrl}) => {
                     <span className='font-semibold'>${propertyCost.toFixed(2)}</span>
                   </div>
 
-                  {/* Cleaning Fee */}
-                  <div className='flex justify-between items-center pb-3 border-b border-zinc-200'>
-                    <span className='text-zinc-600'>Cleaning Fee (5%):</span>
-                    <span className='font-semibold'>${cleaningFee.toFixed(2)}</span>
-                  </div>
-
                   {/* Taxes */}
                   <div className='flex justify-between items-center pb-3 border-b border-zinc-200'>
-                    <span className='text-zinc-600'>Taxes (12%):</span>
-                    <span className='font-semibold'>${taxes.toFixed(2)}</span>
+                    <span className='text-zinc-600'>Taxes ({taxInPercentage}%):</span>
+                    <span className='font-semibold'>+ ${taxes.toFixed(2)}</span>
+                  </div>
+
+                  {/* Cleaning Fee */}
+                  <div className='flex justify-between items-center pb-3 border-b border-zinc-200'>
+                    <span className='text-zinc-600'>Cleaning Fee ({cleaningFee}):</span>
+                    <span className='font-semibold'>+ ${cleaningFee}</span>
                   </div>
 
                   {/* Final Total */}

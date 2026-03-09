@@ -27,7 +27,7 @@ const About = ({aboutImage, propertyContent}) => {
     <div id='about'  className='flex flex-col w-full items-center md:my-8' >
         <div className='w-[95%] md:w-[90%] block gap-8 md:flex md:gap-8 lg:gap-16'>
             <div className='md:w-[60%] w-full md:order-2 order-1'>
-                <img src={aboutImage} alt="Front View of Lake House" className='h-full w-full rounded-3xl object-contain'/>
+                <img src={aboutImage} alt="Front View of Lake House" className='h-full w-full rounded-3xl object-cover'/>
             </div>
             <div className='mt-8 md:mt-0 md:w-[40%] w-full md:order-1 order-2 font-archivo'>
                 <h1 className='text-[50px] md:text-[50px] lg:text-[80px] font-bold font-bartleen'>Welcome</h1>

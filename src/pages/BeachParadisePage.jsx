@@ -13,6 +13,7 @@ import Features from '../components/Features'
 import BookingSection from '../components/BookingSection'
 import ImageCarousel from '../components/ImageCarousel'
 import BottomText from '../components/BottomText'
+import BackButton from '../components/BackButton'
 
 import Loader from '../components/Loader'
 
@@ -92,9 +93,9 @@ function BeachParadisePage() {
   return (
     <div className='relative w-full flex flex-col justify-center items-center'>
       <Navbar logoNameFirst={"Beach"} logoNameSecond={"Paradise"}/>
-      <TopBanner/>
+      <TopBanner bannerContent={"Cozy Beach Retreat to RELAX & UNWIND! Ocean Views, Beach Access, Sunsets, Patio Lounging & Family Friendly"}/>
       <HeroSection propertyName="Beach Paradise" propertyDescription="Feel the Sand Between Your Toes at Our Coastal Beach Escape" heroImage = {"https://res.cloudinary.com/dx09c2kwf/image/upload/v1771265131/beach-paradise-hero-image_lkaogp.png"}/>
-      <About propertyContent={"beach"} aboutImage={"http://res.cloudinary.com/dh6zjine0/image/upload/v1713786608/upload/gzeotn4q0vartrz6ewjf.png"}/>
+      <About propertyContent={"beach"} aboutImage={"https://res.cloudinary.com/dx09c2kwf/image/upload/v1773079564/beach_house_about.jpg"}/>
       <Amenities/>
       
       <ImageCarousel hotelImages = {imageCarouselData}/>
@@ -102,7 +103,7 @@ function BeachParadisePage() {
       <BottomBanner propertyName="Beach Paradise" bottomBanner={"https://res.cloudinary.com/dx09c2kwf/image/upload/v1771266767/ChatGPT_Image_Jan_7_2026_03_53_58_AM_iycnul.png"}/>
       <Features/>
 
-      <Location/>
+      <Location url={"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3446.8160076446948!2d-85.92588342443865!3d30.24232297482454!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88938ddc6c17e435%3A0x1e8da5bd3f49bf87!2sBeach%20Paradise%20212%20LLC!5e0!3m2!1sen!2sin!4v1773080559624!5m2!1sen!2sin"}/>
       <BottomText/>
 
       <Footer
@@ -110,7 +111,9 @@ function BeachParadisePage() {
         logoNameSecond={"Paradise"}
         footerDescription={"Enjoy a relaxing vacation at our cozy beach house"}
         footerItems={footerItems}
+        email={"beachparadise212@gmail.com"}
       />
+      <BackButton />
     </div>
   )
 }

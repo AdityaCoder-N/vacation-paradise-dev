@@ -1,13 +1,13 @@
 import React from 'react'
 import logo from '../assets/logo.png'
 import phone from '../assets/phone.svg'
-import email from '../assets/email.svg'
+import emailImg from '../assets/email.svg'
 
 import fb from '../assets/facebook.svg'
 import insta from '../assets/insta.svg'
 import twitter from '../assets/twitter.svg'
 
-const Footer = ({ logoNameFirst, logoNameSecond, footerDescription, footerItems }) => {
+const Footer = ({ logoNameFirst, logoNameSecond, footerDescription, footerItems, email }) => {
     const handleSmoothScroll = (targetId) => {
         const target = document.getElementById(targetId);
         if (target) {
@@ -44,8 +44,8 @@ const Footer = ({ logoNameFirst, logoNameSecond, footerDescription, footerItems 
                             <p className="text-[16px] md:text-[10px] lg:text-[14px]">+1-470-795-5940</p>
                         </div>
                         <div className='flex items-center gap-1 md:gap-3'>
-                            <img src={email} alt="" />
-                            <p className="text-[16px] md:text-[10px] lg:text-[14px]">lakeparadise.al@gmail.com</p>
+                            <img src={emailImg} alt="" />
+                            <p className="text-[16px] md:text-[10px] lg:text-[14px]">{email}</p>
                         </div>
                         <div className='flex items-right items-center gap-4 mt-4 md:mt-16'>
                             <p className='text-[13px] text-[#B3B3B3]'>Follow Us</p>
@@ -63,7 +63,7 @@ const Footer = ({ logoNameFirst, logoNameSecond, footerDescription, footerItems 
                         </div>
                     </div>
                 </div>
-                <p className='w-full text-center md:text-start absolute left-1/2 -translate-x-1/2 md:translate-x-0  md:left-0 -bottom-[15%] md:bottom-0 text-[#B3B3B3] md:text-[13px]'>© The Lake Paradise 2024. All Rights Reserved</p>
+                <p className='w-full text-center md:text-start absolute left-1/2 -translate-x-1/2 md:translate-x-0  md:left-0 -bottom-[15%] md:bottom-0 text-[#B3B3B3] md:text-[13px]'>© The {logoNameFirst} Paradise 2024. All Rights Reserved</p>
             </div>
         </div>
     )

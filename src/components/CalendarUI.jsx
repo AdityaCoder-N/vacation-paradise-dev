@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
+import usePricingLogic from '../hooks/usePricingLogic';
 
-const CalendarUI = ({ dates = [], defaultPrice = '' }) => {
+const CalendarUI = ({ 
+  dates = [],
+  hotelName = ''
+}) => {
   const [date, setDate] = useState(new Date());
+  const { pricing, getPriceForDate } = usePricingLogic(hotelName);
   const changeMonth = (amount) => {
     setDate(prevDate => {
       const newDate = new Date(prevDate);
@@ -29,6 +34,15 @@ const CalendarUI = ({ dates = [], defaultPrice = '' }) => {
     const firstDay = getFirstDayOfMonth();
     const totalDays = getDaysInMonth(date.getMonth(), date.getFullYear());
     const days = [];
+    
+    // Filter out dates that are before today since they're already marked as unavailable
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const futureDates = dates.filter(d => {
+      const dateObj = new Date(d.date);
+      dateObj.setHours(0, 0, 0, 0);
+      return dateObj >= today;
+    });
   
     // Add empty placeholders for days before the first day of the month
     for (let i = 0; i < firstDay; i++) {
@@ -41,13 +55,13 @@ const CalendarUI = ({ dates = [], defaultPrice = '' }) => {
       const isBeforeToday = currentDate < new Date();
       
       const normalizedCurrentDate = new Date(currentDate.setHours(0, 0, 0, 0));
-      const bookedDate = dates.find(d => {
+      const bookedDate = futureDates.find(d => {
         const normalizedBookedDate = new Date(new Date(d.date).setHours(0, 0, 0, 0));
         return normalizedBookedDate.getTime() === normalizedCurrentDate.getTime();
       });
       
       const isBooked = bookedDate ? bookedDate.booked : false;
-      const price = bookedDate ? bookedDate.price : defaultPrice;
+      const price = getPriceForDate(currentDate);
   
       days.push(
         <div
